@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen-Z Traders</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using FontAwesome for quick icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="top-bar">
+        <div class="logo" onclick="filterCategory('all')">Gen-Z Traders</div>
+        
+        <div class="search-container">
+            <input type="text" id="search-bar" placeholder="Search for products..." oninput="handleSearch()">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <div class="nav-actions">
+            <button class="btn ai-btn" onclick="openAIModal()"><i class="fas fa-robot"></i> Ask AI</button>
+            <button class="btn cart-btn" onclick="openCart()"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</button>
+            <div class="hamburger" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Right Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Categories</h3>
+            <i class="fas fa-times close-btn" onclick="toggleSidebar()"></i>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-title">Men</li>
+            <li onclick="filterCategory('mens-shirt')">Shirts</li>
+            <li onclick="filterCategory('mens-tshirt')">T-Shirts</li>
+            <li class="menu-title">Women</li>
+            <li onclick="filterCategory('women-saree')">Sarees</li>
+            <li onclick="filterCategory('women-shirts')">Shirts</li>
+            <li onclick="filterCategory('women-tshirts')">T-Shirts</li>
+        </ul>
+    </div>
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content: Product Grid -->
+    <main>
+        <h2 id="category-title">All Products</h2>
+        <div id="product-grid" class="product-grid">
+            <!-- Products injected by JS -->
+        </div>
+    </main>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content product-content">
+            <span class="close-modal" onclick="closeModal('product-modal')">&times;</span>
+            <div class="product-layout">
+                <div class="product-images">
+                    <img id="main-product-image" src="" alt="Product">
+                    <div id="thumbnail-container" class="thumbnails"></div>
+                </div>
+                <div class="product-info">
+                    <h2 id="modal-product-title"></h2>
+                    <p class="price" id="modal-product-price"></p>
+                    
+                    <div class="selection-group">
+                        <label>Select Size:</label>
+                        <div id="size-options" class="options-container"></div>
+                    </div>
+                    
+                    <div class="selection-group">
+                        <label>Select Color:</label>
+                        <div id="color-options" class="options-container"></div>
+                    </div>
+
+                    <button class="btn buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-content">
+            <span class="close-modal" onclick="closeModal('cart-modal')">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">Total: $<span id="cart-total-price">0.00</span></div>
+            <button class="btn checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- AI Mode Modal -->
+    <div id="ai-modal" class="modal">
+        <div class="modal-content ai-content">
+            <span class="close-modal" onclick="closeModal('ai-modal')">&times;</span>
+            <h2><i class="fas fa-robot"></i> AI Stylist</h2>
+            <p>Take a photo and let our AI suggest the best clothes for you from our catalog!</p>
+            
+            <div class="camera-container">
+                <video id="camera-feed" autoplay playsinline></video>
+                <canvas id="camera-canvas" style="display:none;"></canvas>
+            </div>
+            
+            <button class="btn capture-btn" onclick="capturePhoto()">Capture & Analyze</button>
+            
+            <div id="ai-result" class="ai-result"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Hive 5 Design. All rights reserved.</p>
+        <p>Fake copyright detail for demonstration purposes.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
