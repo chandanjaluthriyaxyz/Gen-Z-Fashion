@@ -16,8 +16,8 @@ Welcome to the **AI Wardrobe** project! This is a web application that helps you
   * It’s harder to discover products, especially of different sizes and
     variant colours
   * No 24×7 access; you can only buy during the store’s opening hours
-​
-  **Solution :**
+​            
+ **Solution :**
   * AI recommendation and suggestions helps finding the perfect outfit.
   * Customers can order anywhere and anytime
   * Virtual try‑on and size‑prediction tools to reduce wrong‑size purchases and lower return rates​   
